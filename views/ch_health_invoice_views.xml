@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ch_health_invoice_view_list" model="ir.ui.view">
+        <field name="name">ch_health_invoice_view_list</field>
+        <field name="model">ch.health.invoice</field>
+        <field name="arch" type="xml">
+            <list decoration-success="xml_export_state == 'sent'"
+                  decoration-warning="xml_export_state == 'error'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="invoice_date"/>
+                <field name="provider_id"/>
+                <field name="patient_id"/>
+                <field name="billing_model"/>
+                <field name="tariff_type"/>
+                <field name="amount_total" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'confirmed'"
+                       decoration-warning="state == 'draft'"
+                       decoration-danger="state == 'cancelled'"/>
+                <field name="xml_export_state" widget="badge"
+                       decoration-success="xml_export_state == 'sent'"
+                       decoration-info="xml_export_state == 'validated'"
+                       decoration-danger="xml_export_state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ch_health_invoice_view_form" model="ir.ui.view">
+        <field name="name">ch_health_invoice_view_form</field>
+        <field name="model">ch.health.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_generate_xml" string="Generate XML" type="object"
+                            invisible="state != 'confirmed' or xml_export_state not in ('draft', 'error')"/>
+                    <button name="action_send_wizard" string="Send…" type="object"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state == 'cancelled'"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object"
+                                name="action_send_wizard" icon="fa-file-code-o"
+                                invisible="state != 'confirmed'">
+                            <field name="xml_export_state" widget="badge"
+                                   decoration-success="xml_export_state == 'sent'"
+                                   decoration-info="xml_export_state == 'validated'"
+                                   decoration-warning="xml_export_state == 'draft'"
+                                   decoration-danger="xml_export_state == 'error'"
+                                   string="XML"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="True"/></h1>
+                    </div>
+                    <group>
+                        <group string="Parties">
+                            <field name="provider_id"/>
+                            <field name="patient_id"/>
+                            <field name="insurer_id"
+                                   invisible="billing_model != 'tiers_payant'"
+                                   required="billing_model == 'tiers_payant'"/>
+                            <field name="referring_physician_name"/>
+                            <field name="referring_physician_gln"/>
+                        </group>
+                        <group string="Billing">
+                            <field name="invoice_date"/>
+                            <field name="billing_model"/>
+                            <field name="tariff_type"/>
+                            <field name="xml_version"/>
+                            <field name="currency_id"
+                                   groups="base.group_multi_currency"/>
+                        </group>
+                    </group>
+                    <group string="Treatment">
+                        <group>
+                            <field name="treatment_start"/>
+                            <field name="treatment_end"/>
+                            <field name="canton"/>
+                            <field name="therapy_type"/>
+                        </group>
+                        <group>
+                            <field name="case_number"/>
+                            <field name="diagnosis"/>
+                            <field name="remark"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Service Lines" name="service_lines">
+                            <field name="invoice_line_ids" editable="bottom">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="service_date"/>
+                                    <field name="tariff_position_id"/>
+                                    <field name="duration_minutes"/>
+                                    <field name="quantity"/>
+                                    <field name="al_points"
+                                           column_invisible="parent.tariff_type != 'tarmed'"/>
+                                    <field name="tl_points"
+                                           column_invisible="parent.tariff_type != 'tarmed'"/>
+                                    <field name="tariff_point_value"/>
+                                    <field name="amount_total" widget="monetary"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="currency_id" invisible="True"/>
+                                <field name="amount_total" widget="monetary"/>
+                                <field name="amount_patient" widget="monetary"/>
+                                <field name="amount_insurer" widget="monetary"/>
+                            </group>
+                        </page>
+                        <page string="XML Export" name="xml_export">
+                            <group>
+                                <field name="xml_export_state"/>
+                                <field name="xml_version"/>
+                                <field name="xml_file" widget="binary"
+                                       filename="xml_filename"
+                                       invisible="not xml_file"/>
+                                <field name="xml_filename" invisible="True"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ch_health_invoice_view_search" model="ir.ui.view">
+        <field name="name">ch_health_invoice_view_search</field>
+        <field name="model">ch.health.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="provider_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <filter name="sent" string="Sent"
+                        domain="[('xml_export_state', '=', 'sent')]"/>
+                <filter name="not_sent" string="Not Sent"
+                        domain="[('xml_export_state', '!=', 'sent'), ('state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="tiers_garant" string="Tiers Garant"
+                        domain="[('billing_model', '=', 'tiers_garant')]"/>
+                <filter name="tiers_payant" string="Tiers Payant"
+                        domain="[('billing_model', '=', 'tiers_payant')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_provider" string="Provider"
+                            context="{'group_by': 'provider_id'}"/>
+                    <filter name="group_state" string="State"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_tariff" string="Tariff Type"
+                            context="{'group_by': 'tariff_type'}"/>
+                    <filter name="group_month" string="Invoice Month"
+                            context="{'group_by': 'invoice_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ch_health_invoice_action" model="ir.actions.act_window">
+        <field name="name">Health Invoices</field>
+        <field name="res_model">ch.health.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_confirmed': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_demo_provider" model="res.partner">
+        <field name="name">Praxis Muster</field>
+        <field name="street">Musterstrasse 1</field>
+        <field name="zip">8001</field>
+        <field name="city">Zürich</field>
+        <field name="country_id" ref="base.ch"/>
+    </record>
+
+    <record id="ch_health_provider_demo" model="ch.health.provider">
+        <field name="name">Praxis Muster</field>
+        <field name="partner_id" ref="res_partner_demo_provider"/>
+        <field name="zsr_number">A123456</field>
+        <field name="gln">7601234567890</field>
+        <field name="specialty">complementary</field>
+        <field name="recognition_body">oda_kt</field>
+    </record>
+
+    <record id="res_partner_demo_patient" model="res.partner">
+        <field name="name">Maria Muster</field>
+        <field name="street">Patientenweg 5</field>
+        <field name="zip">8002</field>
+        <field name="city">Zürich</field>
+        <field name="country_id" ref="base.ch"/>
+        <field name="ch_is_patient" eval="True"/>
+        <field name="ch_date_of_birth">1980-03-15</field>
+        <field name="ch_ahv_number">756.1234.5678.90</field>
+        <field name="ch_insurer_id" ref="insurer_css"/>
+        <field name="ch_insurance_policy_number">80756123456789012</field>
+    </record>
+
+    <record id="ch_health_invoice_demo" model="ch.health.invoice">
+        <field name="provider_id" ref="ch_health_provider_demo"/>
+        <field name="patient_id" ref="res_partner_demo_patient"/>
+        <field name="billing_model">tiers_garant</field>
+        <field name="tariff_type">590</field>
+        <field name="xml_version">5.0</field>
+        <field name="invoice_date">2026-01-15</field>
+        <field name="treatment_start">2026-01-10</field>
+        <field name="treatment_end">2026-01-15</field>
+        <field name="canton">ZH</field>
+        <field name="diagnosis">Neck pain – tension</field>
+        <field name="state">confirmed</field>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'tariff_position_id': ref('pos_590_7301'),
+                'service_date': '2026-01-10',
+                'duration_minutes': 30,
+                'quantity': 1.0,
+                'tariff_point_value': 85.0,
+            }),
+            (0, 0, {
+                'tariff_position_id': ref('pos_590_7101'),
+                'service_date': '2026-01-15',
+                'duration_minutes': 30,
+                'quantity': 1.0,
+                'tariff_point_value': 45.0,
+            }),
+        ]"/>
+    </record>
+</odoo>

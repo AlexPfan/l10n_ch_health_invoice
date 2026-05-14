@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_ch_health_invoice_user" model="res.groups">
+        <field name="name">Health Invoice User</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <record id="group_ch_health_invoice_manager" model="res.groups">
+        <field name="name">Health Invoice Manager</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('group_ch_health_invoice_user'))]"/>
+    </record>
+
+    <!-- Multi-company rule: users see invoices for their own company only -->
+    <record id="ch_health_invoice_rule_user" model="ir.rule">
+        <field name="name">Health Invoice: restrict to own company (users)</field>
+        <field name="model_id" ref="model_ch_health_invoice"/>
+        <field name="groups" eval="[(4, ref('group_ch_health_invoice_user'))]"/>
+        <field name="domain_force">
+            [('provider_id.partner_id.company_id', 'in', user.company_ids.ids)]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Managers bypass the company restriction -->
+    <record id="ch_health_invoice_rule_manager" model="ir.rule">
+        <field name="name">Health Invoice: allow all (managers)</field>
+        <field name="model_id" ref="model_ch_health_invoice"/>
+        <field name="groups" eval="[(4, ref('group_ch_health_invoice_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

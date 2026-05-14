@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_ch_health_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="row mb-4">
+                            <div class="col-8">
+                                <h2>
+                                    <t t-out="o.name"/>
+                                    <small class="ms-2 text-muted fs-6">
+                                        <t t-out="o.invoice_date"/>
+                                    </small>
+                                </h2>
+                                <span class="badge bg-primary me-1">
+                                    <t t-if="o.billing_model == 'tiers_garant'">Tiers Garant</t>
+                                    <t t-else="">Tiers Payant</t>
+                                </span>
+                                <span class="badge bg-secondary">
+                                    Tarif <t t-out="o.tariff_type"/>
+                                </span>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="badge bg-success" t-if="o.xml_export_state == 'sent'">
+                                    XML Sent (v<t t-out="o.xml_version"/>)
+                                </span>
+                                <span class="badge bg-info" t-elif="o.xml_export_state == 'validated'">
+                                    XML Generated (v<t t-out="o.xml_version"/>)
+                                </span>
+                                <span class="badge bg-warning text-dark" t-else="">
+                                    XML Not Generated
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Provider / Patient / Insurer blocks -->
+                        <div class="row mb-4">
+                            <div class="col-4">
+                                <strong>Provider</strong>
+                                <div t-if="o.provider_id.partner_id">
+                                    <t t-out="o.provider_id.partner_id.name"/><br/>
+                                    <t t-out="o.provider_id.partner_id.street"/><br/>
+                                    <t t-out="o.provider_id.partner_id.zip"/>
+                                    <t t-out="o.provider_id.partner_id.city"/>
+                                </div>
+                                <div t-else="">
+                                    <t t-out="o.provider_id.name"/>
+                                </div>
+                                <div class="mt-1 small text-muted">
+                                    ZSR: <t t-out="o.provider_id.zsr_number or '—'"/><br/>
+                                    GLN: <t t-out="o.provider_id.gln or '—'"/>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <strong>Patient</strong>
+                                <div>
+                                    <t t-out="o.patient_id.name"/><br/>
+                                    <t t-out="o.patient_id.street"/><br/>
+                                    <t t-out="o.patient_id.zip"/>
+                                    <t t-out="o.patient_id.city"/>
+                                </div>
+                                <div class="mt-1 small text-muted">
+                                    DOB: <t t-out="o.patient_id.ch_date_of_birth or '—'"/><br/>
+                                    <t t-if="o.patient_id.ch_ahv_number">
+                                        AHV: <t t-out="o.patient_id.ch_ahv_number"/>
+                                        <br/>
+                                    </t>
+                                    Policy: <t t-out="o.patient_id.ch_insurance_policy_number or '—'"/>
+                                </div>
+                            </div>
+                            <div class="col-4" t-if="o.billing_model == 'tiers_payant' and o.insurer_id">
+                                <strong>Insurer</strong>
+                                <div><t t-out="o.insurer_id.name"/></div>
+                                <div class="mt-1 small text-muted">
+                                    GLN: <t t-out="o.insurer_id.gln"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Treatment summary -->
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Treatment Period</th>
+                                    <th>Canton</th>
+                                    <th>Therapy</th>
+                                    <th>Case No.</th>
+                                    <th>Diagnosis</th>
+                                    <th>Referring Physician</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <t t-out="o.treatment_start"/>
+                                        <t t-if="o.treatment_end">
+                                            – <t t-out="o.treatment_end"/>
+                                        </t>
+                                    </td>
+                                    <td><t t-out="o.canton or '—'"/></td>
+                                    <td><t t-out="o.therapy_type or '—'"/></td>
+                                    <td><t t-out="o.case_number or '—'"/></td>
+                                    <td><t t-out="o.diagnosis or '—'"/></td>
+                                    <td><t t-out="o.referring_physician_name or '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Service lines -->
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Duration (min)</th>
+                                    <th class="text-end">Qty</th>
+                                    <th class="text-end">Point Value (CHF)</th>
+                                    <th class="text-end">Amount (CHF)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.invoice_line_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-out="line.service_date"/></td>
+                                        <td><t t-out="line.tariff_position_id.code"/></td>
+                                        <td><t t-out="line.tariff_position_id.name"/></td>
+                                        <td class="text-end"><t t-out="line.duration_minutes or '—'"/></td>
+                                        <td class="text-end">
+                                            <t t-esc="'%.2f' % line.quantity"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="'%.4f' % line.tariff_point_value"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-esc="'%.2f' % line.amount_total"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Totals -->
+                        <div class="row">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end">
+                                            CHF <t t-esc="'%.2f' % o.amount_total"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Patient Share</td>
+                                        <td class="text-end">
+                                            CHF <t t-esc="'%.2f' % o.amount_patient"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Insurer Share</td>
+                                        <td class="text-end">
+                                            CHF <t t-esc="'%.2f' % o.amount_insurer"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Remarks -->
+                        <div t-if="o.remark" class="mt-3">
+                            <strong>Remarks:</strong>
+                            <p><t t-out="o.remark"/></p>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="mt-4 small text-muted border-top pt-2">
+                            GeneralInvoice XML v<t t-out="o.xml_version"/> –
+                            Status: <t t-out="o.xml_export_state"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ch_health_invoice" model="ir.actions.report">
+        <field name="name">Swiss Health Invoice</field>
+        <field name="model">ch.health.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_ch_health_invoice.report_ch_health_invoice</field>
+        <field name="report_file">l10n_ch_health_invoice.report_ch_health_invoice</field>
+        <field name="binding_model_id" ref="model_ch_health_invoice"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

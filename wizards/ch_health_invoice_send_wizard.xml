@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ch_health_invoice_send_wizard_view_form" model="ir.ui.view">
+        <field name="name">ch_health_invoice_send_wizard_view_form</field>
+        <field name="model">ch.health.invoice.send.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group string="Invoice Details">
+                    <field name="invoice_id" readonly="True"/>
+                    <field name="billing_model" readonly="True"/>
+                    <field name="xml_version" readonly="True"/>
+                </group>
+                <group string="Send Options">
+                    <field name="send_channel" widget="radio"/>
+                    <field name="note" placeholder="Optional note to include in the email…"
+                           invisible="send_channel == 'download'"/>
+                </group>
+                <footer>
+                    <button name="action_send" string="Send" type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

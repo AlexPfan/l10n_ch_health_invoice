@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="insurer_css" model="ch.health.insurer">
+        <field name="name">CSS Kranken-Versicherung AG</field>
+        <field name="gln">7601001301065</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_helsana" model="ch.health.insurer">
+        <field name="name">Helsana Versicherungen AG</field>
+        <field name="gln">7601001000674</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_swica" model="ch.health.insurer">
+        <field name="name">SWICA Krankenversicherung AG</field>
+        <field name="gln">7601003002041</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_sanitas" model="ch.health.insurer">
+        <field name="name">Sanitas Krankenversicherung</field>
+        <field name="gln">7601001301928</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_sympany" model="ch.health.insurer">
+        <field name="name">Sympany</field>
+        <field name="gln">7601001303823</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_assura" model="ch.health.insurer">
+        <field name="name">Assura</field>
+        <field name="gln">7601001000889</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_visana" model="ch.health.insurer">
+        <field name="name">Visana Versicherungen AG</field>
+        <field name="gln">7601001301195</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+
+    <record id="insurer_kpt" model="ch.health.insurer">
+        <field name="name">KPT</field>
+        <field name="gln">7601001303830</field>
+        <field name="accepted_xml_version">5.0</field>
+    </record>
+</odoo>

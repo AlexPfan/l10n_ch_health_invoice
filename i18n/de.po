@@ -1,0 +1,117 @@
+# German translation for l10n_ch_health_invoice
+# Copyright 2026 Odoo Community Association (OCA)
+# License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-15 00:00+0000\n"
+"PO-Revision-Date: 2026-01-15 00:00+0000\n"
+"Last-Translator: \n"
+"Language: de\n"
+"Language-Team: German\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.model,name:ch.health.invoice
+msgid "Swiss Health Invoice"
+msgstr "Schweizer Gesundheitsrechnung"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.model,name:ch.health.provider
+msgid "Swiss Health Invoice Provider"
+msgstr "Leistungserbringer"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.model,name:ch.health.insurer
+msgid "Swiss Health Insurer"
+msgstr "Krankenversicherer"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.model,name:ch.health.tariff.position
+msgid "Swiss Health Tariff Position"
+msgstr "Tarifposition"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,billing_model:tiers_garant
+msgid "Tiers Garant"
+msgstr "Tiers Garant"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,billing_model:tiers_payant
+msgid "Tiers Payant"
+msgstr "Tiers Payant"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,state:draft
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,state:confirmed
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,state:cancelled
+msgid "Cancelled"
+msgstr "Storniert"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,xml_export_state:draft
+msgid "Not Generated"
+msgstr "Nicht erstellt"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,xml_export_state:validated
+msgid "Generated"
+msgstr "Erstellt"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,xml_export_state:sent
+msgid "Sent"
+msgstr "Gesendet"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.invoice,xml_export_state:error
+msgid "Error"
+msgstr "Fehler"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.provider,specialty:physiotherapy
+msgid "Physiotherapy"
+msgstr "Physiotherapie"
+
+#. module: l10n_ch_health_invoice
+#: selection:ch.health.provider,specialty:complementary
+msgid "Complementary Medicine"
+msgstr "Komplementärmedizin"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.actions.act_window,name:ch_health_invoice_action
+msgid "Health Invoices"
+msgstr "Gesundheitsrechnungen"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.actions.act_window,name:ch_health_provider_action
+msgid "Providers"
+msgstr "Leistungserbringer"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.actions.act_window,name:ch_health_insurer_action
+msgid "Health Insurers"
+msgstr "Krankenversicherer"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.actions.act_window,name:ch_health_tariff_position_action
+msgid "Tariff Positions"
+msgstr "Tarifpositionen"
+
+#. module: l10n_ch_health_invoice
+#: model:ir.ui.menu,name:menu_ch_health_root
+msgid "Health Invoicing (CH)"
+msgstr "Gesundheitsrechnung (CH)"

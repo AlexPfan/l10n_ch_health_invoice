@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tarif 590 – Complementary Medicine (representative selection) -->
+    <record id="pos_590_7100" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7100</field>
+        <field name="name">Erstanamnese und -untersuchung</field>
+        <field name="name_fr">Anamnèse et examen initial</field>
+        <field name="default_duration_minutes">60</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7101" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7101</field>
+        <field name="name">Folgekonsultation</field>
+        <field name="name_fr">Consultation de suivi</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7102" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7102</field>
+        <field name="name">Verlaufskontrolle / Zwischenkonsultation</field>
+        <field name="name_fr">Contrôle intermédiaire</field>
+        <field name="default_duration_minutes">15</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7200" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7200</field>
+        <field name="name">Manuelle Therapie, pro 5 Min.</field>
+        <field name="name_fr">Thérapie manuelle, par 5 min.</field>
+        <field name="default_duration_minutes">5</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7201" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7201</field>
+        <field name="name">Craniosacrale Therapie, pro 5 Min.</field>
+        <field name="name_fr">Thérapie cranio-sacrée, par 5 min.</field>
+        <field name="default_duration_minutes">5</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7301" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7301</field>
+        <field name="name">Klassische Massage, 30 Min.</field>
+        <field name="name_fr">Massage classique, 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7302" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7302</field>
+        <field name="name">Klassische Massage, 60 Min.</field>
+        <field name="name_fr">Massage classique, 60 min.</field>
+        <field name="default_duration_minutes">60</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7303" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7303</field>
+        <field name="name">Reflexzonenmassage, 30 Min.</field>
+        <field name="name_fr">Réflexologie, 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7401" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7401</field>
+        <field name="name">Akupunktur, 30 Min.</field>
+        <field name="name_fr">Acupuncture, 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7402" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7402</field>
+        <field name="name">Akupunktur, 60 Min.</field>
+        <field name="name_fr">Acupuncture, 60 min.</field>
+        <field name="default_duration_minutes">60</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7500" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7500</field>
+        <field name="name">Phytotherapie-Beratung</field>
+        <field name="name_fr">Conseil en phytothérapie</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7600" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7600</field>
+        <field name="name">Homöopathische Konsultation, 30 Min.</field>
+        <field name="name_fr">Consultation homéopathique, 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_590_7700" model="ch.health.tariff.position">
+        <field name="tariff_type">590</field>
+        <field name="code">7700</field>
+        <field name="name">Osteopathische Behandlung, 45 Min.</field>
+        <field name="name_fr">Traitement ostéopathique, 45 min.</field>
+        <field name="default_duration_minutes">45</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <!-- Physiotherapy (Tariff 311) -->
+    <record id="pos_physio_7310" model="ch.health.tariff.position">
+        <field name="tariff_type">physio</field>
+        <field name="code">7310</field>
+        <field name="name">Einzel-Physiotherapie 20 Min.</field>
+        <field name="name_fr">Physiothérapie individuelle 20 min.</field>
+        <field name="default_duration_minutes">20</field>
+        <field name="tariff_point_value">1.0</field>
+        <field name="al_points">0.0</field>
+        <field name="tl_points">0.0</field>
+    </record>
+
+    <record id="pos_physio_7311" model="ch.health.tariff.position">
+        <field name="tariff_type">physio</field>
+        <field name="code">7311</field>
+        <field name="name">Einzel-Physiotherapie 40 Min.</field>
+        <field name="name_fr">Physiothérapie individuelle 40 min.</field>
+        <field name="default_duration_minutes">40</field>
+        <field name="tariff_point_value">1.0</field>
+        <field name="al_points">0.0</field>
+        <field name="tl_points">0.0</field>
+    </record>
+
+    <record id="pos_physio_7312" model="ch.health.tariff.position">
+        <field name="tariff_type">physio</field>
+        <field name="code">7312</field>
+        <field name="name">Einzel-Physiotherapie 60 Min.</field>
+        <field name="name_fr">Physiothérapie individuelle 60 min.</field>
+        <field name="default_duration_minutes">60</field>
+        <field name="tariff_point_value">1.0</field>
+        <field name="al_points">0.0</field>
+        <field name="tl_points">0.0</field>
+    </record>
+
+    <record id="pos_physio_7320" model="ch.health.tariff.position">
+        <field name="tariff_type">physio</field>
+        <field name="code">7320</field>
+        <field name="name">Gruppen-Physiotherapie, pro Person 30 Min.</field>
+        <field name="name_fr">Physiothérapie en groupe, par personne 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+
+    <record id="pos_physio_7330" model="ch.health.tariff.position">
+        <field name="tariff_type">physio</field>
+        <field name="code">7330</field>
+        <field name="name">Atemtherapie, 30 Min.</field>
+        <field name="name_fr">Thérapie respiratoire, 30 min.</field>
+        <field name="default_duration_minutes">30</field>
+        <field name="tariff_point_value">1.0</field>
+    </record>
+</odoo>

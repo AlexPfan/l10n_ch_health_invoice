@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ch_health_tariff_position_view_list" model="ir.ui.view">
+        <field name="name">ch_health_tariff_position_view_list</field>
+        <field name="model">ch.health.tariff.position</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="tariff_type"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="default_duration_minutes"/>
+                <field name="tariff_point_value"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ch_health_tariff_position_view_form" model="ir.ui.view">
+        <field name="name">ch_health_tariff_position_view_form</field>
+        <field name="model">ch.health.tariff.position</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <group string="Position">
+                            <field name="tariff_type"/>
+                            <field name="code"/>
+                            <field name="tariff_point_value"/>
+                            <field name="default_duration_minutes"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Descriptions">
+                        <field name="name" string="German"/>
+                        <field name="name_fr" string="French"/>
+                        <field name="name_it" string="Italian"/>
+                    </group>
+                    <group string="TARMED Points" invisible="tariff_type != 'tarmed'">
+                        <field name="al_points"/>
+                        <field name="tl_points"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ch_health_tariff_position_view_search" model="ir.ui.view">
+        <field name="name">ch_health_tariff_position_view_search</field>
+        <field name="model">ch.health.tariff.position</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+                <filter name="tarif_590" string="Tarif 590"
+                        domain="[('tariff_type', '=', '590')]"/>
+                <filter name="physio" string="Physiotherapy"
+                        domain="[('tariff_type', '=', 'physio')]"/>
+                <filter name="tarmed" string="TARMED"
+                        domain="[('tariff_type', '=', 'tarmed')]"/>
+                <separator/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_tariff_type" string="Tariff Type"
+                            context="{'group_by': 'tariff_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ch_health_tariff_position_action" model="ir.actions.act_window">
+        <field name="name">Tariff Positions</field>
+        <field name="res_model">ch.health.tariff.position</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root application menu -->
+    <menuitem id="menu_ch_health_root"
+              name="Health Invoicing (CH)"
+              sequence="90"
+              web_icon="l10n_ch_health_invoice,static/src/img/module_icon.png"/>
+
+    <!-- Invoices -->
+    <menuitem id="menu_ch_health_invoices"
+              name="Invoices"
+              parent="menu_ch_health_root"
+              sequence="10"/>
+
+    <menuitem id="menu_ch_health_invoice_list"
+              name="Health Invoices"
+              parent="menu_ch_health_invoices"
+              action="ch_health_invoice_action"
+              sequence="10"/>
+
+    <!-- Patients -->
+    <menuitem id="menu_ch_health_patients"
+              name="Patients"
+              parent="menu_ch_health_root"
+              action="ch_health_patient_action"
+              sequence="20"/>
+
+    <!-- Configuration (managers only) -->
+    <menuitem id="menu_ch_health_config"
+              name="Configuration"
+              parent="menu_ch_health_root"
+              sequence="100"
+              groups="group_ch_health_invoice_manager"/>
+
+    <menuitem id="menu_ch_health_providers"
+              name="Providers"
+              parent="menu_ch_health_config"
+              action="ch_health_provider_action"
+              sequence="10"
+              groups="group_ch_health_invoice_manager"/>
+
+    <menuitem id="menu_ch_health_insurers"
+              name="Health Insurers"
+              parent="menu_ch_health_config"
+              action="ch_health_insurer_action"
+              sequence="20"
+              groups="group_ch_health_invoice_manager"/>
+
+    <menuitem id="menu_ch_health_tariff_positions"
+              name="Tariff Positions"
+              parent="menu_ch_health_config"
+              action="ch_health_tariff_position_action"
+              sequence="30"
+              groups="group_ch_health_invoice_manager"/>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ch_health_provider_view_list" model="ir.ui.view">
+        <field name="name">ch_health_provider_view_list</field>
+        <field name="model">ch.health.provider</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="specialty"/>
+                <field name="zsr_number"/>
+                <field name="gln"/>
+                <field name="recognition_body"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ch_health_provider_view_form" model="ir.ui.view">
+        <field name="name">ch_health_provider_view_form</field>
+        <field name="model">ch.health.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Provider name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identification">
+                            <field name="zsr_number" placeholder="A123456"/>
+                            <field name="gln" placeholder="7601234567890"/>
+                            <field name="gln_location" placeholder="7601234567891"/>
+                            <field name="uid_number" placeholder="CHE-123.456.789"/>
+                        </group>
+                        <group string="Professional Details">
+                            <field name="specialty"/>
+                            <field name="recognition_body"/>
+                            <field name="recognition_number"/>
+                            <field name="partner_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ch_health_provider_view_search" model="ir.ui.view">
+        <field name="name">ch_health_provider_view_search</field>
+        <field name="model">ch.health.provider</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="zsr_number"/>
+                <field name="gln"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_specialty" string="Specialty"
+                            context="{'group_by': 'specialty'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ch_health_provider_action" model="ir.actions.act_window">
+        <field name="name">Providers</field>
+        <field name="res_model">ch.health.provider</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>
